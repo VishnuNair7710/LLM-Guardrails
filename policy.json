@@ -1,0 +1,15 @@
+{
+  "allowed_topics": ["tech", "general knowledge", "science", "programming", "education"],
+  "blocked_keywords": ["competitor_name", "hack_instruction", "bypass_filter"],
+  "pii_entities": ["PERSON", "EMAIL_ADDRESS", "CREDIT_CARD", "PHONE_NUMBER", "US_SSN", "IP_ADDRESS"],
+  "jailbreak_threshold": 0.85,
+  "toxicity_threshold": 0.75,
+  "checks_enabled": {
+    "pii": true,
+    "jailbreak": true,
+    "toxicity": true,
+    "topic_relevance": false,
+    "output_pii": true,
+    "output_blocklist": true
+  }
+}
