@@ -29,7 +29,7 @@ User ──► [Input Guardrails] ──► [Groq LLM] ──► [Output Guardra
 | Refusal bypass     | Regex heuristics   | Detects LLM pretending a blocked topic is fine   |
 | Keyword blocklist  | Config-driven      | Blocks responses containing forbidden keywords   |
 
-## Tech Stack (100% Free Tier)
+## Tech Stack
 
 | Component        | Technology                         |
 |------------------|------------------------------------|
@@ -41,61 +41,6 @@ User ──► [Input Guardrails] ──► [Groq LLM] ──► [Output Guardra
 | Database         | SQLite                             |
 | Dashboard        | Streamlit                          |
 
----
-
-## 🚀 Local Setup
-
-### Prerequisites
-- Python 3.10+
-- A free Groq API key from [console.groq.com](https://console.groq.com)
-
-### 1. Clone & Install
-
-```bash
-cd guardrail-system
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-# macOS / Linux
-source venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-### 2. Download the spaCy model (required by Presidio)
-
-```bash
-python -m spacy download en_core_web_lg
-```
-
-### 3. Set Environment Variables
-
-```bash
-cp .env.example .env
-# Edit .env and add your GROQ_API_KEY
-```
-
-### 4. Start the Backend
-
-```bash
-python main.py
-```
-
-The API will be available at **http://localhost:8000**.  
-Swagger docs at **http://localhost:8000/docs**.
-
-### 5. Start the Dashboard
-
-In a separate terminal:
-
-```bash
-cd dashboard
-streamlit run app.py
-```
-
-Dashboard opens at **http://localhost:8501**.
 
 ---
 
@@ -156,47 +101,9 @@ All rules are configurable at runtime via `policy.json` or the `POST /policy` en
 }
 ```
 
-Toggle checks, adjust thresholds, or add keywords — **no redeploy needed**.
 
 ---
 
-## 🌐 Free Deployment
-
-### Backend — Railway.app
-
-1. Push the `guardrail-system/` folder to a GitHub repo.
-2. Go to [railway.app](https://railway.app) and create a new project from the repo.
-3. Set the environment variable:
-   ```
-   GROQ_API_KEY=your_key_here
-   ```
-4. Railway will auto-detect the Python project. Set the start command:
-   ```
-   uvicorn main:app --host 0.0.0.0 --port $PORT
-   ```
-5. Deploy. Copy the public URL (e.g., `https://your-app.up.railway.app`).
-
-### Dashboard — Streamlit Community Cloud
-
-1. Push the repo to GitHub (if not already).
-2. Go to [share.streamlit.io](https://share.streamlit.io).
-3. Create a new app pointing to `dashboard/app.py`.
-4. In **Advanced Settings → Secrets**, add:
-   ```toml
-   BACKEND_URL = "https://your-app.up.railway.app"
-   ```
-5. Deploy. The dashboard will connect to your Railway backend.
-
----
-
-## 🔑 Environment Variables
-
-| Variable       | Required | Description                              |
-|----------------|----------|------------------------------------------|
-| `GROQ_API_KEY` | Yes      | Free API key from console.groq.com       |
-| `BACKEND_URL`  | No       | Backend URL for the dashboard (default: `http://localhost:8000`) |
-
----
 
 ## 📁 Project Structure
 
